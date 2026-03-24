@@ -1,0 +1,37 @@
+name: magic_english
+description: "Magic English - All in one AI English Assistant"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Đã gỡ bỏ Firebase tạm thời để ứng dụng chạy Offline Demo trực tiếp trên web
+  # firebase_core: ^2.24.2
+  # firebase_auth: ^4.15.3
+  # cloud_firestore: ^4.13.6
+  
+  # API & Tiện ích (Gọi AI theo cấu hình Ràng buộc 1)
+  http: ^1.1.2
+  uuid: ^4.2.2
+  
+  # Thư viện vẽ biểu đồ phân tích (Phục vụ trực tiếp FR3.4)
+  fl_chart: ^0.65.0
+  
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+

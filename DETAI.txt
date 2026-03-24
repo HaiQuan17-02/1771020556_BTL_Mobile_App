@@ -1,0 +1,99 @@
+A. Dự án: Magic English – Ứng dụng Học tiếng Anh "Tất-cả-trong-một"  
+1.        
+Tổng quan Dự án (Project Overview) 
+Magic English là một dự án ứng dụng (web/di động) cá nhân, phi thương mại, được xây dựng 
+để giải quyết các vấnt đề thường gặp của người tự học tiếng Anh. Thay vì phải sử dụng nhiều 
+công cụ riêng lẻ, ứng dụng này hợp nhất ba chức năng quan trọng nhất vào một nơi: Lưu trữ Từ 
+vựng, Kiểm tra Ngữ pháp, và Theo dõi Tiến độ. 
+Dự án sử dụng công nghệ AI (thông qua Ollama Cloud API) làm lõi để cung cấp các tính năng 
+thông minh, giúp người dùng xây dựng thói quen học tập đều đặn và có động lực. 
+2.        
+Bối cảnh & Vấn đề (Business Problem & Context) 
+Hiện trạng (Current State) của người tự học tiếng Anh (mà sinh viên là đại diện) đang đối mặt với 
+03 "nỗi đau" (Pain Points) chính: 
+1. Quản lý Từ vựng Rời rạc & Dễ quên: 
+o Người học ghi chép từ mới vào sổ tay, file Excel, hoặc các app flashcard khác 
+nhau. 
+o Vấn đề: Quá trình lưu trữ (phải tự gõ nghĩa, IPA, ví dụ) rất tốn thời gian và thủ công. 
+Dữ liệu bị phân tán, khó ôn tập, và cuối cùng là "học xong quên sạch". 
+2. Thiếu Phản hồi Viết lách Tức thì: 
+o Khi luyện viết, người học không chắc chắn câu mình viết đã đúng ngữ pháp, tự 
+nhiên (natural) hay chưa. 
+o Vấn đề: Việc chờ đợi giáo viên chữa bài hoặc sử dụng các công cụ chấm điểm 
+chuyên nghiệp có thể tốn kém và chậm trễ. Điều này làm giảm sự tự tin và tần 
+suất luyện tập. 
+3. Khó theo dõi Tiến độ & Mất động lực: 
+o Người học phải dùng một app để học từ, một app để hẹn giờ, một app để ghi chú. 
+o Vấn đề: Không có một bức tranh tổng thể về nỗ lực của bản thân. Người học 
+không biết mình đã học được bao nhiêu từ, chuỗi ngày học liên tục (streak) là bao 
+nhiêu, dẫn đến cảm giác nản chí và dễ bỏ cuộc. 
+Cơ hội (Opportunity): Xây dựng một ứng dụng duy nhất (all-in-one) giải quyết cả ba vấn đề trên, 
+tập trung vào trải nghiệm người dùng mượt mà và tạo động lực thông qua "gamification" (trò 
+chơi hóa). 
+3.    
+Đối tượng Người dùng (Target Audience) 
+Chân dung người dùng (Persona): Người Tự học Tiếng Anh có Kỷ luật 
+• Mô tả: Là những người (như chính sinh viên) có ý thức tự học hàng ngày. 
+• Mục tiêu: Muốn duy trì thói quen, học ít nhưng đều đặn, và cần một công cụ "trợ lý" thông 
+minh. 
+• Nhu cầu: 
+o Sự tiện lợi, nhanh chóng (lưu từ vựng trong vài giây). 
+o Phản hồi tức thì (chấm điểm câu viết ngay lập A_lập_tức). 
+o Sự ghi nhận (nhìn thấy "streak" dài ra, thấy biểu đồ tiến bộ). 
+4.         
+Yêu cầu Chức năng (Functional Requirements - FRs) 
+Đây là mô tả chi tiết các tính năng mà hệ thống bắt buộc phải làm được. 
+FR1: Module "Magic Vocab" (Quản lý Từ vựng Thông minh) 
+• FR1.1: Nhập Từ mới: Người dùng có thể nhập một từ tiếng Anh mới vào một ô nhập liệu. 
+• FR1.2: Tự động Làm giàu Dữ liệu (AI): Sau khi người dùng nhập, hệ thống phải tự động: 
+o Gọi đến AI API (Ollama). 
+o Nhận về và bóc tách các thông tin: Phiên âm (IPA), Nghĩa tiếng Việt, Loại từ (danh 
+từ, động từ...), Câu ví dụ, và Cấp độ CEFR (A1-C2). 
+• FR1.3: Lưu trữ Cá nhân: Hệ thống phải tự động lưu từ vựng (cùng tất cả thông tin ở 
+FR1.2) vào cơ sở dữ liệu (database) cá nhân của người dùng. 
+• FR1.4: Hiển thị Sổ tay: Người dùng có thể xem lại toàn bộ "sổ tay" từ vựng của mình dưới 
+dạng một danh sách gọn gàng, dễ tra cứu (có thể bao gồm tìm kiếm/lọc). 
+FR2: Module "Grammar & Style Checker" (Chấm điểm & Sửa lỗi) 
+• FR2.1: Nhập Câu/Đoạn văn: Người dùng có thể gõ hoặc dán một câu (hoặc đoạn văn) 
+tiếng Anh vào một trình soạn thảo văn bản. 
+• FR2.2: Phân tích (AI): Khi bấm nút "Chấm điểm", hệ thống gửi văn bản đến AI API. 
+• FR2.3: Hiển thị Kết quả Phản hồi: Hệ thống phải hiển thị kết quả một cách rõ ràng: 
+o Điểm số: Một thang điểm (ví dụ: 0-10) đánh giá chất lượng câu. 
+o Phân tích Lỗi: Chỉ ra các điểm sai (ngữ pháp, chính tả). 
+o Gợi ý Cải thiện (Style): Đề xuất cách viết lại câu/từ cho tự nhiên và mượt mà hơn 
+(ví dụ: "bỏ 'then' để câu mượt hơn"). 
+FR3: Module "Stats & Streaks" (Bảng điều khiển Tiến độ) 
+• FR3.1: Tự động Theo dõi (Tracking): Hệ thống phải tự động ghi lại các hành động học 
+tập của người dùng (ví dụ: mỗi lần thêm từ mới, mỗi lần chấm điểm câu). 
+• FR3.2: Tính toán Chuỗi ngày (Streak): Hệ thống phải tính toán và hiển thị số ngày học 
+liên tục (streak) của người dùng. Chuỗi này phải được cập nhật chính xác mỗi ngày. 
+• FR3.3: Thống kê Tổng quan: Bảng điều khiển phải hiển thị: 
+o Tổng số từ vựng đã học. 
+o Các mốc thành tích (ví dụ: huy hiệu 3 ngày, 7 ngày, 30 ngày...). 
+• FR3.4: Trực quan hóa Dữ liệu (Visualization): Hệ thống phải hiển thị 02 biểu đồ: 
+o Biểu đồ tròn: Phân bổ các loại từ đã học (danh từ, động từ, tính từ...). 
+o Biểu đồ cột: Phân bổ cấp độ từ vựng theo CEFR (A1, A2, B1...). 
+5.      
+Yêu cầu Phi chức năng (Non-Functional Requirements - NFRs) 
+Đây là các yêu cầu về cách thức hệ thống hoạt động. 
+• NFR1: Hiệu suất (Performance): Các tính năng AI (tra từ, chấm điểm) phải cho kết quả 
+nhanh (ví dụ: dưới 3-5 giây) để không làm gián đoạn luồng học tập của người dùng. 
+• NFR2: Tính Khả dụng (Usability): Giao diện phải "đẹp – gọn – dễ xem" (theo mô tả của 
+sinh viên). Ưu tiên sự tối giản, sạch sẽ, không gây xao nhãng. 
+• NFR3: Tính Chính xác (Accuracy): 
+o Dữ liệu từ "Magic Vocab" (nghĩa, IPA) phải chính xác. 
+o Hệ thống "Stats & Streaks" phải đếm ngày tuyệt đối chính xác. (Sai sót ở tính năng 
+này sẽ làm mất động lực của người dùng). 
+• NFR4: Tính Cấu hình (Configurability): Hệ thống cho phép người dùng tự chọn model 
+AI (ví dụ: GPT OSS 20B Cloud) để sử dụng. 
+6.    
+Ràng buộc & Giả định (Constraints & Assumptions) 
+• Ràng buộc 1: Dự án phụ thuộc hoàn toàn vào dịch vụ bên thứ ba (Ollama Cloud API). 
+Nếu API này lỗi, chậm, hoặc ngừng hoạt động, các tính năng cốt lõi (FR1, FR2) sẽ thất 
+bại. 
+• Ràng buộc 2: Chất lượng của việc tra từ và chấm điểm bị giới hạn bởi chất lượng của 
+model AI được chọn. 
+• Ràng buộc 3: Dự án là một công cụ cá nhân (theo mô tả), không yêu cầu các tính năng 
+phức tạp như quản lý nhiều người dùng (multi-tenancy) hay thanh toán. 
+• Giả định 1: Người dùng có kết nối Internet ổn định để sử dụng các tính năng AI. 
+• Giả định 2: Người dùng là người học "tự thân", có động lực nội tại. 
